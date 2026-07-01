@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Порча на понос 💩 — древний онлайн-ритуал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Caveat:wght@700&family=Eczar:wght@500;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="fog"></div>
+  <div id="emoji-rain"></div>
+</div>
+
+<header class="site-header">
+  <div class="candles">🕯️🕯️🕯️</div>
+  <h1 class="title">Порча на Понос</h1>
+  <p class="subtitle">древний онлайн-ритуал возмездия за бытовую несправедливость</p>
+  <div class="candles">🕯️🕯️🕯️</div>
+</header>
+
+<main class="container">
+
+  <section class="cauldron-card">
+    <div class="cauldron-scene">
+      <div class="cauldron">🧙‍♀️🍲</div>
+      <div class="bubbles">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <form id="curse-form" class="curse-form">
+      <label class="field">
+        <span>Имя жертвы</span>
+        <input type="text" id="victim-name" placeholder="Например: Толик из бухгалтерии" maxlength="40" required>
+      </label>
+
+      <label class="field">
+        <span>В чём провинность?</span>
+        <select id="reason-select">
+          <option value="">— выбери грех —</option>
+          <option value="не смыл за собой в туалете">не смыл в туалете</option>
+          <option value="не вытер черкаши в унитазе">не вытер черкаши в унитазе</option>
+          <option value="съел чужой обед из холодильника">съел чужой обед</option>
+          <option value="занял парковочное место, помахав ручкой">занял парковочное место</option>
+          <option value="вонял так, что хоть противогаз надевай">вонял</option>
+          <option value="курил в офисе, травя всех вокруг">курил в офисе</option>
+          <option value="custom">своя формулировка греха ✍️</option>
+        </select>
+      </label>
+
+      <label class="field custom-reason-wrap" id="custom-reason-wrap" hidden>
+        <span>Опиши злодеяние своими словами</span>
+        <textarea id="custom-reason" rows="2" maxlength="140" placeholder="за что конкретно будем мстить..."></textarea>
+      </label>
+
+      <label class="field">
+        <span>Сила порчи: <b id="power-label">50%</b></span>
+        <input type="range" id="power-slider" min="1" max="100" value="50">
+        <div class="power-scale">
+          <span>лёгкое бурчание</span><span>термоядерная</span>
+        </div>
+      </label>
+
+      <button type="submit" class="cast-btn">
+        <span class="cast-btn-text">🔮 НАСЛАТЬ ПОРЧУ 🔮</span>
+      </button>
+      <p class="disclaimer">100% шуточный ритуал. Реального вреда здоровью не причиняет. Возможно, только настроению виновника.</p>
+    </form>
+  </section>
+
+  <section id="ritual-overlay" class="ritual-overlay hidden">
+    <div class="ritual-box">
+      <div class="ritual-spinner">🌀</div>
+      <p id="ritual-step-text">Замешиваем анти-удачу...</p>
+      <div class="ritual-progress"><div id="ritual-progress-bar"></div></div>
+    </div>
+  </section>
+
+  <section id="result-section" class="result-section hidden">
+    <div class="certificate" id="certificate">
+      <div class="stamp">ПРОКЛЯТО</div>
+      <h2 class="cert-title">Сертификат Наложения Порчи</h2>
+      <p class="cert-line">Настоящим удостоверяется, что на</p>
+      <p class="cert-victim" id="cert-victim">—</p>
+      <p class="cert-line">наложена порча кишечного действия за то, что</p>
+      <p class="cert-reason" id="cert-reason">—</p>
+
+      <div class="cert-meter">
+        <span class="cert-meter-label" id="cert-power-label">Сила: 50% — Медвежья болезнь</span>
+        <div class="cert-meter-bar"><div id="cert-power-fill"></div></div>
+      </div>
+
+      <p class="cert-prophecy" id="cert-prophecy">—</p>
+
+      <div class="cert-details">
+        <div><span>Активация:</span> <b id="cert-activation">—</b></div>
+        <div><span>Продолжительность:</span> <b id="cert-duration">—</b></div>
+        <div><span>Наложено:</span> <b id="cert-date">—</b></div>
+      </div>
+
+      <p class="cert-seal">🐸 Заверено Лягушачьей Гильдией Тёмных Санитаров №<span id="cert-number">000</span></p>
+    </div>
+
+    <div class="result-actions">
+      <button id="copy-btn" class="action-btn">📋 Скопировать сертификат</button>
+      <button id="print-btn" class="action-btn">🖨️ Сохранить / распечатать</button>
+      <button id="again-btn" class="action-btn secondary">🔁 Наслать ещё одну</button>
+    </div>
+  </section>
+
+  <section class="curse-book">
+    <h3>📖 Книга Проклятий</h3>
+    <p class="curse-book-sub">свежие жертвы тёмного санузла (обновляется у вас локально)</p>
+    <ul id="curse-log"></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Сделано ради смеха 😈. Никого не проклинайте по-настоящему — лучше просто отправьте им эту страницу.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
